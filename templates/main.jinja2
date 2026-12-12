@@ -1,0 +1,93 @@
+{% if is_admin %}
+<a href="/admin">admin</a>    
+{% endif %}
+
+
+<h1>{{city|capitalize}}</h1>
+
+<form method="POST">
+    <input type="submit" value="{{"Save favorite" if not is_favorite else "Remove favorite"}}">
+</form>
+
+<b>Favorites</b>
+<ul>
+    {% for item in favorites %}
+        <li>
+            <a href="/sää/{{item}}">{{item|capitalize}}</a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+<p>Use this link to restore your settings if needed: <a href="/load_settings/{{returnlink}}">restore</a></p>
+
+<p>The data is from the Finnish Meteorological Institute's Harmonie weather model queried through the open WFS api.</p>
+
+<style>
+    table {
+        border-collapse: collapse;
+    }
+
+    td, th {
+        border: 1px solid black;
+        padding: 0rem 1rem;
+    }
+</style>
+
+<table>
+    <tr>
+        <th>
+            Time
+        </th>
+        <th>
+            Temperature
+        </th>
+        <th>
+            Pressure
+        </th>
+        <th>
+            Wind dir
+        </th>
+        <th>
+            Wind speed
+        </th>
+        <th>
+            Wind gust
+        </th>
+        <th>
+            Precipitation
+        </th>
+        <th>
+            Visibility
+        </th>
+    </tr>
+    {% for item in forecast %}
+    <tr>
+        <td>
+            {{item["time"]}}
+        </td>
+        <td>
+            {{item["Temperature"]}} °C
+        </td>
+        <td>
+            {{item["Pressure"]}} hPa
+        </td>
+        <td>
+            {{item["WindDirection"]}} °
+        </td>
+        <td>
+            {{item["WindSpeedMS"]}} m/s
+        </td>
+        <td>
+            {{item["WindGust"]}} m/s
+        </td>
+        <td>
+            {{item["PrecipitationAmount"]}} mm/h
+        </td>
+        <td>
+            {{item["Visibility"]}} m
+        </td>
+    </tr>
+
+    {% endfor %}
+</table>

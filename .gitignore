@@ -1,0 +1,5 @@
+# A04:2025 Cryptographic Failures
+# block all configuration files
+# *.ini
+
+__pycache__

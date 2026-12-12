@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<!-- yes, this is misusing forms -->
+<form method="POST" action="kill-server"><input type="submit" value="kill-server"></form>
+<form method="POST" action="clean-cache"><input type="submit" value="clean-cache"></form>
+kakku:
+<pre>
+{% for item in cache %}{{item}}
+{% endfor %}
+</pre>
+</body>
+</html>
